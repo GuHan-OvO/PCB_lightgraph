@@ -615,9 +615,9 @@ bool ImageProcessor::isMetal(
     if (goldThresh >= Regions::NoMetalThreshold) return false;
 
     if (finishType.contains("喷锡")) {
-        // 喷锡：检查是否为银色系
-        bool isSilverHue = (col.saturation() < 40 || (col.hue() > 160 && col.hue() < 260));
-        return isSilverHue && (col.value() > goldThresh);
+        // 喷锡：银色只按低饱和度判定。高饱和的蓝/紫/青色是彩色图像内容，
+        // 不能因为色相落在 160..260 就被当作裸露焊锡（否则会误铺铜并开阻焊窗）。
+        return col.saturation() < 40 && col.value() > goldThresh;
     }
 
     if (finishType.contains("OSP")) {

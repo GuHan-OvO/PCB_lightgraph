@@ -161,8 +161,8 @@ bool isMetal(int r, int g, int b, int pixelGold) {
     int h, s, v;
     rgbToHsv(r, g, b, h, s, v);
     if (finishMode == 1) {
-        bool silverHue = (s < 40 || (h > 160 && h < 260));
-        return silverHue && (v > pixelGold);
+        // 与 CPU 路径一致：喷锡银色仅按低饱和度判定，饱和蓝/紫/青不属于金属。
+        return s < 40 && (v > pixelGold);
     }
     if (finishMode == 2) {
         return (abs(h - ospHue) < 25 && s > satThresh && v > valThresh);
